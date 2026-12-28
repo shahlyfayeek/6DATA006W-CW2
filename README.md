@@ -85,6 +85,7 @@ Notebooks and commands are added here as each phase is finished.
 - **Phase 1:** run these notebooks in `phase1_lakehouse/` in order:
   1. `bronze_layer.ipynb`: copies the original CSV to Azure and saves it as a Bronze Delta table with audit columns
   2. `silver_layer.ipynb`: fixes the types, rejects bad product IDs, adds the standard columns and saves a Silver Delta table split by warehouse
+  3. `gold_layer.ipynb`: summarises each product in each warehouse (record count, average stock in units, average fulfilment time in seconds, and the share of records with `Target` = 1)
 - **Phase 2:** _to be added_
 - **Phase 3:** _to be added_
 - **Phase 4:** _to be added_

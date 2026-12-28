@@ -1,0 +1,26 @@
+======================================================================
+GOLD: summary for each product in each warehouse
+======================================================================
+Delta table           gold/warehouse_product_summary
+Rows in Silver        2,500
+Rows in Gold          300 (one per warehouse and product)
+Records covered       2,500
+Records per Gold row  2 to 17
+Rows matching the CSV 300
+Delta version         1
+
+Schema and units:
+  category              string   warehouse ID
+  product_id            string   product ID
+  record_count          bigint   records
+  avg_primary_metric    double   stock units
+  avg_secondary_metric  double   seconds
+  positive_target_rate  double   0 to 1, share with Target = 1
+
+  Warehouse  Records    Avg stock      Avg seconds     Target = 1
+  W1             813        101.8            258.4          32.6%
+  W2             891         99.7            258.5          31.0%
+  W3             796        101.6            259.6          32.3%
+
+RESULT: PASSED
+======================================================================
