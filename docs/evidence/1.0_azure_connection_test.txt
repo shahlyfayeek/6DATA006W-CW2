@@ -1,0 +1,15 @@
+==============================================================
+AZURE CONNECTION TEST: Spark to ADLS Gen2
+==============================================================
+Storage account      stbdacw1398
+Containers reached   bronze, silver, gold
+Test table           bronze/_connection_test (Delta)
+
+Rows written         3 in 10.8 seconds
+Rows read back       3 in 3.5 seconds
+   1  bronze
+   2  silver
+   3  gold
+
+RESULT: PASSED
+==============================================================

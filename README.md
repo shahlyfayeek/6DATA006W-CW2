@@ -17,8 +17,8 @@ This project builds a four-phase data platform on Microsoft Azure using a public
 
 | Phase | Status |
 |---|---|
-| Setup | In progress |
-| 1. Lakehouse | Not started |
+| Setup | Done |
+| 1. Lakehouse | In progress |
 | 2. Streaming | Not started |
 | 3. Serving | Not started |
 | 4. MLOps and AI | Not started |
@@ -76,6 +76,8 @@ The code is mainly in Jupyter notebooks. Open one in VS Code, choose the `.venv`
 
 To check the setup, run `phase1_lakehouse/environment_test.ipynb`. It should end with `RESULT: PASSED`.
 
+To check the Azure connection, run `phase1_lakehouse/azure_connection_test.ipynb`. It needs the storage key in `.env`.
+
 The checks on the original data are in `phase1_lakehouse/data_profile.ipynb`, and the results are in `docs/data_profile.md`.
 
 Notebooks and commands are added here as each phase is finished.
@@ -87,7 +89,12 @@ Notebooks and commands are added here as each phase is finished.
 
 ## Azure resources
 
-_Placeholder: names, settings and teardown evidence are added as each phase is finished. No keys or subscription IDs are recorded here._
+| Resource | Name | Settings |
+|---|---|---|
+| Resource group | `rg-bda-cw2` | Korea Central |
+| Storage account (ADLS Gen2) | `stbdacw1398` | Hierarchical namespace on; containers `bronze`, `silver`, `gold` |
+
+Other resources and the teardown evidence are added as each phase is finished. No keys or subscription IDs are recorded here.
 
 ## Simulated and derived data
 
