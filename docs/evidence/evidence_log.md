@@ -14,3 +14,9 @@
 | `1.1-d_silver_azure_partitions.png` | The Silver Delta table in the Azure portal, with one `category=` folder per warehouse | 1.1 Silver | Phase 1 (Silver layer) |
 | `1.1-e_gold_rowcount.png` | Gold row count, schema with units, checks and the comparison of the three warehouses | 1.1 Gold | Phase 1 (Gold layer) |
 | `1.1-g_gold_azure_table.png` | The Gold Delta table in the Azure portal, with `_delta_log` and one Parquet file from each of the two runs | 1.1 Gold | Phase 1 (Gold layer) |
+| `1.1-f_gold_delta_history.png` | Delta history of the Gold table: two versions of 300 rows, one from each run | 1.1 Gold | Phase 1 (Gold layer) |
+| `1.2-a_scd2_before_merge.png` | Three example products before the MERGE, each with one current row | 1.2 SCD Type 2 | Phase 1 (SCD Type 2) |
+| `1.2-b_scd2_merge_metrics.png` | MERGE metrics: 90 rows closed, 90 inserted, 0 deleted | 1.2 SCD Type 2 | Phase 1 (SCD Type 2) |
+| `1.2-c_scd2_delta_history.png` | Delta history of the stock table: the first write, the MERGE, and the repeated MERGE that changed nothing | 1.2 SCD Type 2 | Phase 1 (SCD Type 2) |
+| `1.2-d_scd2_summary.png` | Summary of the synthetic batch, both MERGE runs and the final checks | 1.2 SCD Type 2 | Phase 1 (SCD Type 2) |
+| `1.2-e_scd2_after_merge.png` | The same three products after the MERGE: two have a closed row and a new row, one is unchanged | 1.2 SCD Type 2 | Phase 1 (SCD Type 2) |
