@@ -72,7 +72,11 @@ Then open `.env` and fill in the storage key. Never commit `.env`.
 
 ## How to run each phase
 
-Commands are added here as each phase is finished.
+The code is mainly in Jupyter notebooks. Open one in VS Code, choose the `.venv` Python as the kernel, then click **Run All**.
+
+To check the setup, run `phase1_lakehouse/environment_test.ipynb`. It should end with `RESULT: PASSED`.
+
+Notebooks and commands are added here as each phase is finished.
 
 - **Phase 1:** _to be added_
 - **Phase 2:** _to be added_

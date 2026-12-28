@@ -8,6 +8,10 @@ python-dotenv==1.2.2
 # Kept on version 2 because Spark 3.5 was released before pandas 3
 pandas==2.3.3
 
+# Runs the Jupyter notebooks
+ipykernel==7.4.0
+nbconvert==7.18.0
+
 # Testing and code-style checks
 pytest==8.4.2
 ruff==0.17.8

@@ -1,4 +1,4 @@
-"""Starts Spark with Delta Lake switched on. Every Phase 1 script uses this file."""
+"""Starts Spark with Delta Lake switched on. Every Phase 1 notebook uses this file."""
 
 import os
 import sys
@@ -29,6 +29,7 @@ def create_spark(app_name):
     # - local[*] runs Spark on this computer using every processor core
     # - the host settings keep Spark's internal traffic on this computer
     # - the time zone is fixed so timestamps are the same on any computer
+    # - progress bars are switched off so notebook output stays clean
     # - the last two settings switch on Delta Lake's commands and table format
     builder = (
         SparkSession.builder.appName(app_name)
@@ -36,6 +37,7 @@ def create_spark(app_name):
         .config("spark.driver.host", "127.0.0.1")
         .config("spark.driver.bindAddress", "127.0.0.1")
         .config("spark.sql.session.timeZone", "UTC")
+        .config("spark.ui.showConsoleProgress", "false")
         .config("spark.sql.extensions", "io.delta.sql.DeltaSparkSessionExtension")
         .config(
             "spark.sql.catalog.spark_catalog",
