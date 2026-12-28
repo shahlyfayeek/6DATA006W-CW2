@@ -10,3 +10,5 @@
 | `1.0-f_azure_test_table.png` | The test Delta table in the Azure portal, with its `_delta_log` folder and Parquet files | 1.0 Azure connection | Phase 1 (ADLS Gen2) |
 | `1.1-a_bronze_rowcount.png` | Bronze row count, schema and check that every value matches the original CSV | 1.1 Bronze | Phase 1 (Bronze layer) |
 | `1.1-b_bronze_azure_table.png` | The Bronze Delta table in the Azure portal, with its `_delta_log` folder and Parquet file | 1.1 Bronze | Phase 1 (Bronze layer) |
+| `1.1-c_silver_rowcount.png` | Silver row counts, rejected rows, unique IDs, checks and the nine standard columns | 1.1 Silver | Phase 1 (Silver layer) |
+| `1.1-d_silver_azure_partitions.png` | The Silver Delta table in the Azure portal, with one `category=` folder per warehouse | 1.1 Silver | Phase 1 (Silver layer) |
