@@ -2,3 +2,5 @@
 # F821 ("undefined name") would report those functions by mistake, so skip it there.
 [lint.per-file-ignores]
 "*.ipynb" = ["F821"]
+# Azure Functions sends messages from Python's main logger to Application Insights, so LOG015 is fine here
+"phase2_streaming/azure_function/function_app.py" = ["LOG015"]

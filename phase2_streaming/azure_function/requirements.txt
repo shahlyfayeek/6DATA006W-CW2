@@ -1,0 +1,2 @@
+# Azure installs this when the function is deployed
+azure-functions==1.26.0

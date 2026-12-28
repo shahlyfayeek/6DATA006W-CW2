@@ -22,3 +22,6 @@ CLAUDE.md
 
 # Practice runs of the producer are not evidence
 docs/evidence/*_practice.csv
+
+# Local Azure Function settings can hold keys
+local.settings.json
