@@ -5,7 +5,7 @@ Created by `phase1_lakehouse/data_profile.ipynb` from the original Kaggle file.
 - **Source:** https://www.kaggle.com/datasets/colabsss/warehouse-iot-multi-source-operations-data
 - **Publisher:** colabsss
 - **Licence:** CC0: Public Domain (as stated on Kaggle)
-- **Date accessed:** _to be added by student_
+- **Date accessed:** 8 December 2026
 
 ## Summary
 
