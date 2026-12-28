@@ -12,3 +12,5 @@
 | `1.1-b_bronze_azure_table.png` | The Bronze Delta table in the Azure portal, with its `_delta_log` folder and Parquet file | 1.1 Bronze | Phase 1 (Bronze layer) |
 | `1.1-c_silver_rowcount.png` | Silver row counts, rejected rows, unique IDs, checks and the nine standard columns | 1.1 Silver | Phase 1 (Silver layer) |
 | `1.1-d_silver_azure_partitions.png` | The Silver Delta table in the Azure portal, with one `category=` folder per warehouse | 1.1 Silver | Phase 1 (Silver layer) |
+| `1.1-e_gold_rowcount.png` | Gold row count, schema with units, checks and the comparison of the three warehouses | 1.1 Gold | Phase 1 (Gold layer) |
+| `1.1-g_gold_azure_table.png` | The Gold Delta table in the Azure portal, with `_delta_log` and one Parquet file from each of the two runs | 1.1 Gold | Phase 1 (Gold layer) |
