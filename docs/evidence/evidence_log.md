@@ -24,3 +24,4 @@
 | `1.3-b_rdd_lineage.png` | RDD lineage from `toDebugString()`, with the shuffle made by `reduceByKey` | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
 | `1.3-c_dataframe_physical_plan.png` | Final DataFrame plan, with the shuffle, the generated-code steps and the filters used while reading | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
 | `1.3-d_comparison_summary.png` | Matching counts, median times, and tasks and shuffle bytes per stage | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
+| `2.2-a_query_test_results.png` | Stream Analytics query test in the portal with 300 sample events: 8 of the 9 result rows are visible, and all 9 are in `2.2_query_test.txt` | 2.2 Stream Analytics | Phase 2 (Stream Analytics) |
