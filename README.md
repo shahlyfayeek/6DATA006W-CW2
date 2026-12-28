@@ -76,6 +76,8 @@ The code is mainly in Jupyter notebooks. Open one in VS Code, choose the `.venv`
 
 To check the setup, run `phase1_lakehouse/environment_test.ipynb`. It should end with `RESULT: PASSED`.
 
+The checks on the original data are in `phase1_lakehouse/data_profile.ipynb`, and the results are in `docs/data_profile.md`.
+
 Notebooks and commands are added here as each phase is finished.
 
 - **Phase 1:** _to be added_

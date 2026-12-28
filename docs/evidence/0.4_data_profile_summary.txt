@@ -1,0 +1,23 @@
+==============================================================
+DATA PROFILE: original Kaggle file
+==============================================================
+File                      warehouse_iot_dataset.csv
+Size                      240,751 bytes
+Rows and columns          2,500 rows, 18 columns
+Columns matching brief    18 of 18
+Extra columns             0
+
+Empty values              0
+Duplicate rows            0
+Bad or empty Product_ID   0
+Capacity of 0 or less     0
+Stock above capacity      91
+Low stock (below 25%)     688
+Repeated Order_ID values  301
+
+Timestamps                2024-01-01 00:00:00 to 2024-01-18 08:30:00
+Target 0 / 1              1,702 / 798 (31.9% at risk)
+Target = stock < demand   2,500 of 2,500 rows
+Products / warehouses     100 / 3
+Warehouse-product pairs   300
+==============================================================
