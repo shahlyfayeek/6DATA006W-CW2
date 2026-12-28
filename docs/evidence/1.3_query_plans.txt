@@ -1,0 +1,53 @@
+RDD LINEAGE: toDebugString()
+
+(3) PythonRDD[177] at collect at notebook:9 []
+ |  MapPartitionsRDD[176] at mapPartitions at PythonRDD.scala:160 []
+ |  ShuffledRDD[175] at partitionBy at NativeMethodAccessorImpl.java:0 []
+ +-(3) PairwiseRDD[174] at reduceByKey at notebook:13 []
+    |  PythonRDD[173] at reduceByKey at notebook:13 []
+    |  MapPartitionsRDD[172] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[171] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  SQLExecutionRDD[170] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[169] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  MapPartitionsRDD[168] at javaToPython at NativeMethodAccessorImpl.java:0 []
+    |  FileScanRDD[167] at javaToPython at NativeMethodAccessorImpl.java:0 []
+
+DATAFRAME PLANS: explain(extended=True)
+
+== Parsed Logical Plan ==
+'Aggregate ['category, 'Section_ID], ['category, 'Section_ID, count(1) AS count#2618L]
++- Filter ((Stock_Capacity#16 > 0) AND ((cast(Current_Stock_Level#15 as double) / cast(Stock_Capacity#16 as double)) < 0.25))
+   +- Relation [record_id#0,product_id#1,category#2,primary_metric#3,secondary_metric#4,target_label#5,event_timestamp#6,summary_context#7,scd_value#8,Timestamp#9,Warehouse_ID#10,Section_ID#11,Shelf_ID#12,Product_ID_raw#13,RFID_Tag_ID#14,Current_Stock_Level#15,Stock_Capacity#16,Temperature_C#17,Humidity_%#18,Order_ID#19,Order_Quantity#20,Order_Fulfillment_Time_sec#21,Picking_Route_ID#22,Agent_ID#23,... 9 more fields] parquet
+
+== Analyzed Logical Plan ==
+category: string, Section_ID: string, count: bigint
+Aggregate [category#2, Section_ID#11], [category#2, Section_ID#11, count(1) AS count#2618L]
++- Filter ((Stock_Capacity#16 > 0) AND ((cast(Current_Stock_Level#15 as double) / cast(Stock_Capacity#16 as double)) < 0.25))
+   +- Relation [record_id#0,product_id#1,category#2,primary_metric#3,secondary_metric#4,target_label#5,event_timestamp#6,summary_context#7,scd_value#8,Timestamp#9,Warehouse_ID#10,Section_ID#11,Shelf_ID#12,Product_ID_raw#13,RFID_Tag_ID#14,Current_Stock_Level#15,Stock_Capacity#16,Temperature_C#17,Humidity_%#18,Order_ID#19,Order_Quantity#20,Order_Fulfillment_Time_sec#21,Picking_Route_ID#22,Agent_ID#23,... 9 more fields] parquet
+
+== Optimized Logical Plan ==
+Aggregate [category#2, Section_ID#11], [category#2, Section_ID#11, count(1) AS count#2618L]
++- Project [category#2, Section_ID#11]
+   +- Filter ((isnotnull(Stock_Capacity#16) AND isnotnull(Current_Stock_Level#15)) AND ((Stock_Capacity#16 > 0) AND ((cast(Current_Stock_Level#15 as double) / cast(Stock_Capacity#16 as double)) < 0.25)))
+      +- Relation [record_id#0,product_id#1,category#2,primary_metric#3,secondary_metric#4,target_label#5,event_timestamp#6,summary_context#7,scd_value#8,Timestamp#9,Warehouse_ID#10,Section_ID#11,Shelf_ID#12,Product_ID_raw#13,RFID_Tag_ID#14,Current_Stock_Level#15,Stock_Capacity#16,Temperature_C#17,Humidity_%#18,Order_ID#19,Order_Quantity#20,Order_Fulfillment_Time_sec#21,Picking_Route_ID#22,Agent_ID#23,... 9 more fields] parquet
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[category#2, Section_ID#11], functions=[count(1)], output=[category#2, Section_ID#11, count#2618L])
+   +- AQEShuffleRead coalesced
+      +- ShuffleQueryStage 0
+         +- Exchange hashpartitioning(category#2, Section_ID#11, 200), ENSURE_REQUIREMENTS, [plan_id=849]
+            +- *(1) HashAggregate(keys=[category#2, Section_ID#11], functions=[partial_count(1)], output=[category#2, Section_ID#11, count#2787L])
+               +- *(1) Project [category#2, Section_ID#11]
+                  +- *(1) Filter (((isnotnull(Stock_Capacity#16) AND isnotnull(Current_Stock_Level#15)) AND (Stock_Capacity#16 > 0)) AND ((cast(Current_Stock_Level#15 as double) / cast(Stock_Capacity#16 as double)) < 0.25))
+                     +- *(1) ColumnarToRow
+                        +- FileScan parquet [Section_ID#11,Current_Stock_Level#15,Stock_Capacity#16,category#2] Batched: true, DataFilters: [isnotnull(Stock_Capacity#16), isnotnull(Current_Stock_Level#15), (Stock_Capacity#16 > 0), ((cast..., Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[abfss://silver@stbdacw1398.dfs.core.windows.net/warehouse_iot], PartitionFilters: [], PushedFilters: [IsNotNull(Stock_Capacity), IsNotNull(Current_Stock_Level), GreaterThan(Stock_Capacity,0)], ReadSchema: struct<Section_ID:string,Current_Stock_Level:int,Stock_Capacity:int>
++- == Initial Plan ==
+   HashAggregate(keys=[category#2, Section_ID#11], functions=[count(1)], output=[category#2, Section_ID#11, count#2618L])
+   +- Exchange hashpartitioning(category#2, Section_ID#11, 200), ENSURE_REQUIREMENTS, [plan_id=827]
+      +- HashAggregate(keys=[category#2, Section_ID#11], functions=[partial_count(1)], output=[category#2, Section_ID#11, count#2787L])
+         +- Project [category#2, Section_ID#11]
+            +- Filter (((isnotnull(Stock_Capacity#16) AND isnotnull(Current_Stock_Level#15)) AND (Stock_Capacity#16 > 0)) AND ((cast(Current_Stock_Level#15 as double) / cast(Stock_Capacity#16 as double)) < 0.25))
+               +- FileScan parquet [Section_ID#11,Current_Stock_Level#15,Stock_Capacity#16,category#2] Batched: true, DataFilters: [isnotnull(Stock_Capacity#16), isnotnull(Current_Stock_Level#15), (Stock_Capacity#16 > 0), ((cast..., Format: Parquet, Location: PreparedDeltaFileIndex(1 paths)[abfss://silver@stbdacw1398.dfs.core.windows.net/warehouse_iot], PartitionFilters: [], PushedFilters: [IsNotNull(Stock_Capacity), IsNotNull(Current_Stock_Level), GreaterThan(Stock_Capacity,0)], ReadSchema: struct<Section_ID:string,Current_Stock_Level:int,Stock_Capacity:int>
+

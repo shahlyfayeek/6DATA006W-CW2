@@ -1,0 +1,23 @@
+======================================================================
+RDD AND DATAFRAME COMPARISON: low-stock records by section
+======================================================================
+Rule                    capacity > 0 and stock / capacity < 0.25
+Low-stock records       688 in 60 warehouse sections
+RDD = DataFrame = CSV   yes
+
+Time on data in memory  5 runs each, after 1 warm-up run
+  RDD median            0.154 s (from 0.142 to 0.171)
+  DataFrame median      0.076 s (from 0.065 to 0.128)
+
+Stages when reading from Azure
+  Way         Stage  Tasks   Shuffle write   Shuffle read
+  RDD            49      3     1,175 bytes        0 bytes
+  RDD            50      3         0 bytes    1,175 bytes
+  DataFrame      53      3     4,885 bytes        0 bytes
+  DataFrame      55      1         0 bytes    4,885 bytes
+
+Shuffles in DataFrame   1
+Whole-Stage Codegen     yes, for the DataFrame filter and count
+
+RESULT: PASSED
+======================================================================

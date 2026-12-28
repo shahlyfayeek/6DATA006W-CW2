@@ -87,6 +87,7 @@ Notebooks and commands are added here as each phase is finished.
   2. `silver_layer.ipynb`: fixes the types, rejects bad product IDs, adds the standard columns and saves a Silver Delta table split by warehouse
   3. `gold_layer.ipynb`: summarises each product in each warehouse (record count, average stock in units, average fulfilment time in seconds, and the share of records with `Target` = 1)
   4. `scd2_product_state.ipynb`: keeps the stock history of each product (`Dim_ProductState`, SCD Type 2) using one Delta MERGE and a **synthetic** batch of stock changes
+  5. `rdd_dataframe_comparison.ipynb`: counts low-stock records by warehouse section with an RDD and a DataFrame, then compares the times, stages and plans. The full plans are in `docs/evidence/1.3_query_plans.txt`. To see the Spark UI, run every cell except the last and open http://localhost:4040/stages
 - **Phase 2:** _to be added_
 - **Phase 3:** _to be added_
 - **Phase 4:** _to be added_
