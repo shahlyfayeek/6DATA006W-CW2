@@ -1,0 +1,19 @@
+// Task 2.3: find the low-stock alerts written by the Azure Function.
+// Run this in the Function App's Application Insights, on the Logs page.
+
+traces
+// Change the time range to cover the run
+| where timestamp > ago(1h)
+// Each log message is JSON, so split it into named fields
+| extend record = parse_json(message)
+| where tostring(record.record_type) == "LOW_STOCK_ALERT"
+// The same window can be logged more than once, so keep only its latest record
+| summarize arg_max(timestamp, record) by window_id = tostring(record.window_id)
+| project
+    logged_at = timestamp,
+    warehouse = tostring(record.warehouse),
+    window_end = todatetime(record.window_end),
+    avg_stock_risk = todouble(record.avg_stock_risk),
+    event_volume = toint(record.event_volume),
+    max_latency_ms = toint(record.max_latency_ms)
+| order by window_end asc, warehouse asc

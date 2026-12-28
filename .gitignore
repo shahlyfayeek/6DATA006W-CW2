@@ -25,3 +25,6 @@ docs/evidence/*_practice.csv
 
 # Local Azure Function settings can hold keys
 local.settings.json
+
+# Upload package built from azure_function/
+phase2_streaming/function_package.zip
