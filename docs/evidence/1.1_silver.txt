@@ -1,0 +1,27 @@
+======================================================================
+SILVER: cleaned data with the standard columns
+======================================================================
+Delta table           silver/warehouse_iot
+Rows in Bronze        2,500
+Rows rejected         0 (bad product_id)
+Rows in Silver        2,500
+Unique record_ids     2,500
+Failed conversions    0
+Reject rule test      passed (7 made-up IDs, not saved)
+Values match the CSV  yes
+Split by category     W1 813, W2 891, W3 796
+Delta version         0
+
+Standard columns (plus 24 original and audit columns):
+  record_id         string     source file + row number
+  product_id        string     Product_ID
+  category          string     Warehouse_ID
+  primary_metric    double     Current_Stock_Level (units)
+  secondary_metric  double     Order_Fulfillment_Time_sec (seconds)
+  target_label      int        Target
+  event_timestamp   timestamp  Timestamp
+  summary_context   string     sentence made from other columns
+  scd_value         double     Current_Stock_Level (units)
+
+RESULT: PASSED
+======================================================================
