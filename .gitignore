@@ -19,3 +19,6 @@ derby.log
 private_study/
 CW2 evidence/
 CLAUDE.md
+
+# Practice runs of the producer are not evidence
+docs/evidence/*_practice.csv

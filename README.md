@@ -13,6 +13,7 @@
 
 - **Derived:** the standard Silver columns, including the `summary_context` sentence, are calculated from the original columns.
 - **Synthetic:** 100 stock changes (seed 42) demonstrate SCD Type 2, marked `synthetic` in `value_source`. Seven made-up product IDs test the Silver reject rule and are never saved.
+- **Replayed:** the live events are real rows sent again. `event_type` and `event_timestamp` are added by `producer.py`.
 
 ## Setup
 
@@ -26,3 +27,5 @@ cp .env.example .env
 ```
 
 Add your storage key to `.env`, then run the `phase1_lakehouse/` notebooks in this order: `bronze_layer`, `silver_layer`, `gold_layer`, `scd2_product_state`, `rdd_dataframe_comparison`.
+
+For Phase 2, add the Event Hubs settings to `.env` and run `python phase2_streaming/producer.py`. Add `--dry-run` to practise without Azure.

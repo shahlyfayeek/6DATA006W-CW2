@@ -5,6 +5,9 @@ delta-spark==3.3.2
 # Reads the storage key from the .env file
 python-dotenv==1.2.2
 
+# Sends events to Azure Event Hubs
+azure-eventhub==5.15.1
+
 # Kept on version 2 because Spark 3.5 was released before pandas 3
 pandas==2.3.3
 
