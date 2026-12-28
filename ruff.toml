@@ -1,0 +1,4 @@
+# Notebooks load shared functions with %run, which ruff cannot follow.
+# F821 ("undefined name") would report those functions by mistake, so skip it there.
+[lint.per-file-ignores]
+"*.ipynb" = ["F821"]
