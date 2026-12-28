@@ -1,0 +1,21 @@
+# Secrets: never commit these
+.env
+
+# Python environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Files Spark creates when it runs locally
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Mac system files
+.DS_Store
+
+# Personal files that stay on this computer
+private_study/
+CW2 evidence/
+CLAUDE.md

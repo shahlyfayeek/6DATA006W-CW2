@@ -1,0 +1,13 @@
+# Spark and Delta Lake must match: delta-spark 3.3.x needs pyspark 3.5.x (3.5.3 or later)
+pyspark==3.5.8
+delta-spark==3.3.2
+
+# Reads the storage key from the .env file
+python-dotenv==1.2.2
+
+# Kept on version 2 because Spark 3.5 was released before pandas 3
+pandas==2.3.3
+
+# Testing and code-style checks
+pytest==8.4.2
+ruff==0.17.8
