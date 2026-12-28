@@ -18,7 +18,7 @@ This project builds a four-phase data platform on Microsoft Azure using a public
 | Phase | Status |
 |---|---|
 | Setup | Done |
-| 1. Lakehouse | In progress |
+| 1. Lakehouse | Done |
 | 2. Streaming | Not started |
 | 3. Serving | Not started |
 | 4. MLOps and AI | Not started |

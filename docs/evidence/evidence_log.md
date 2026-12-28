@@ -20,3 +20,7 @@
 | `1.2-c_scd2_delta_history.png` | Delta history of the stock table: the first write, the MERGE, and the repeated MERGE that changed nothing | 1.2 SCD Type 2 | Phase 1 (SCD Type 2) |
 | `1.2-d_scd2_summary.png` | Summary of the synthetic batch, both MERGE runs and the final checks | 1.2 SCD Type 2 | Phase 1 (SCD Type 2) |
 | `1.2-e_scd2_after_merge.png` | The same three products after the MERGE: two have a closed row and a new row, one is unchanged | 1.2 SCD Type 2 | Phase 1 (SCD Type 2) |
+| `1.3-a_spark_ui_stages.png` | Spark UI stages for both ways of counting: tasks, input and shuffle sizes | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
+| `1.3-b_rdd_lineage.png` | RDD lineage from `toDebugString()`, with the shuffle made by `reduceByKey` | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
+| `1.3-c_dataframe_physical_plan.png` | Final DataFrame plan, with the shuffle, the generated-code steps and the filters used while reading | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
+| `1.3-d_comparison_summary.png` | Matching counts, median times, and tasks and shuffle bytes per stage | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
