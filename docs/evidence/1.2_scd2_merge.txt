@@ -1,0 +1,23 @@
+======================================================================
+SCD TYPE 2: Dim_ProductState (stock history for each product)
+======================================================================
+Delta table              gold/dim_product_state
+Starting rows            100 (latest Kaggle record per product)
+SYNTHETIC change batch   100 products, seed 42 (not Kaggle data)
+  with a new stock level 90
+  with the same stock    10
+
+First MERGE
+  Old rows closed        90
+  New rows inserted      90
+Same batch again
+  Old rows closed        0
+  New rows inserted      0
+
+Rows now                 190 (100 current + 90 closed)
+One current row each     yes
+Every row as expected    yes
+Silver unchanged         yes
+
+RESULT: PASSED
+======================================================================
