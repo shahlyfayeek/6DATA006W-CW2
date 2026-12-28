@@ -25,3 +25,10 @@
 | `1.3-c_dataframe_physical_plan.png` | Final DataFrame plan, with the shuffle, the generated-code steps and the filters used while reading | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
 | `1.3-d_comparison_summary.png` | Matching counts, median times, and tasks and shuffle bytes per stage | 1.3 RDD and DataFrame | Phase 1 (RDD and DataFrame comparison) |
 | `2.2-a_query_test_results.png` | Stream Analytics query test in the portal with 300 sample events: 8 of the 9 result rows are visible, and all 9 are in `2.2_query_test.txt` | 2.2 Stream Analytics | Phase 2 (Stream Analytics) |
+| `2.1-a_event_hub_partitions.png` | The `warehouse-events` hub with 2 partitions and 24-hour retention (still from the screen recording) | 2.1 Event producer | Phase 2 (Event Hubs) |
+| `2.1-b_event_hubs_throughput_unit.png` | Event Hubs scale page set to 1 throughput unit (still from the screen recording) | 2.1 Event producer | Phase 2 (Event Hubs) |
+| `2.1-c_producer_log_full_replay.png` | End of the full replay: 2,500 sent, 0 failed, 250.0 seconds (still from the screen recording) | 2.1 Event producer | Phase 2 (Event producer) |
+| `2.1-d_producer_log_low_stock.png` | End of the low-stock replay: 688 sent, 0 failed, 68.8 seconds (still from the screen recording) | 2.1 Event producer | Phase 2 (Event producer) |
+| `2.2-c_json_output.png` | Stream Analytics results in the `streaming-sink` container, one JSON line per warehouse and window (still from the screen recording) | 2.2 Stream Analytics | Phase 2 (Stream Analytics) |
+| `2.3-a_low_stock_alerts.png` | First 10 of the 24 low-stock alerts in Application Insights; all 24 are in `2.3_low_stock_alerts.csv` (still from the screen recording) | 2.3 Azure Function | Phase 2 (Azure Function) |
+| `2.2-b_stream_analytics_streaming_unit.png` | Stream Analytics scale page set to 1 streaming unit (taken after the job was stopped) | 2.2 Stream Analytics | Phase 2 (Stream Analytics) |

@@ -1,0 +1,36 @@
+TASK 2.1 AND 2.2: AZURE SETTINGS BEFORE DELETION
+Read from Azure on 28 December 2026. Keys and subscription IDs are left out.
+
+EVENT HUBS
+Namespace            ehns-bda-cw2-1398
+Region               koreacentral
+Tier                 Basic
+Throughput units     1
+Event hub            warehouse-events
+Partitions           2
+Retention (days)     1
+
+STREAM ANALYTICS
+Job                  asa-bda-cw2
+Region               Korea Central
+State                Stopped
+SKU                  StandardV2
+Streaming units      1 (Azure stores one V2 unit as 10)
+Late arrival         10 seconds
+Out of order         5 seconds
+Policy               Adjust
+
+Input                warehouse-events
+Type                 Microsoft.EventHub/EventHub
+Format               Json
+
+Output               streaming-sink
+Type                 Microsoft.Storage/Blob
+Container            streaming-sink
+Path pattern         {date}/{time}
+Format               Json, LineSeparated
+
+EVENT HUBS METRICS DURING THE LIVE RUN (17:20 to 17:35 UTC)
+IncomingMessages     3188
+OutgoingMessages     3188
+ThrottledRequests    0

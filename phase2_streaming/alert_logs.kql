@@ -1,12 +1,16 @@
 // Task 2.3: find the low-stock alerts written by the Azure Function.
 // Run this in the Function App's Application Insights, on the Logs page.
 
+// Show only windows from the low-stock replay that started at 17:30:57 UTC on 28 December 2026.
+// Filtering by log time is not enough: the Function reads the whole file each time it grows,
+// so older windows are logged again with a new log time.
+let run_start = datetime(2026-12-28T17:30:00Z);
 traces
-// Change the time range to cover the run
-| where timestamp > ago(1h)
+| where timestamp > run_start
 // Each log message is JSON, so split it into named fields
 | extend record = parse_json(message)
 | where tostring(record.record_type) == "LOW_STOCK_ALERT"
+| where todatetime(record.window_end) > run_start
 // The same window can be logged more than once, so keep only its latest record
 | summarize arg_max(timestamp, record) by window_id = tostring(record.window_id)
 | project
