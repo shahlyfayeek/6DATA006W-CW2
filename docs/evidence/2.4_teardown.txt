@@ -1,0 +1,15 @@
+PHASE 2: PAID STREAMING SERVICES DELETED
+28 December 2026, 17:54:39 to 17:55:17 UTC, using the Azure CLI
+
+Deleted
+  ehns-bda-cw2-1398    Event Hubs namespace
+  asa-bda-cw2          Stream Analytics job
+
+Still in the resource group rg-bda-cw2 after the deletion
+  stbdacw1398                            Storage account (bronze, silver, gold, streaming-sink)
+  stfuncbda1398                          Storage account used by the Function App
+  func-bda-cw2-1398                      Function App
+  KoreaCentralLinuxDynamicPlan           Consumption plan for the Function App
+  func-bda-cw2-1398                      Application Insights
+  stbdacw1398 system topic               Event Grid topic that triggers the Function
+  Application Insights Smart Detection   Default action group
