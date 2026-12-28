@@ -1,0 +1,27 @@
+======================================================================
+BRONZE: original Kaggle data with audit columns
+======================================================================
+Delta table         bronze/warehouse_iot
+Original file       bronze/raw/warehouse_iot_dataset.csv
+Rows in the CSV     2,500
+Rows in Bronze      2,500
+Columns             18 original + 6 audit
+Every value matches yes
+Delta version       0
+
+Schema:
+  Timestamp: string                   Order_Fulfillment_Time_sec: string
+  Warehouse_ID: string                Picking_Route_ID: string
+  Section_ID: string                  Agent_ID: string
+  Shelf_ID: string                    Transport_Delay_sec: string
+  Product_ID: string                  Actual_Demand: string
+  RFID_Tag_ID: string                 Target: string
+  Current_Stock_Level: string         source_row_number: int
+  Stock_Capacity: string              ingest_timestamp: timestamp
+  Temperature_C: string               source_file: string
+  Humidity_%: string                  source_url: string
+  Order_ID: string                    source_publisher: string
+  Order_Quantity: string              source_sha256: string
+
+RESULT: PASSED
+======================================================================

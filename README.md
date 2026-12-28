@@ -82,7 +82,8 @@ The checks on the original data are in `phase1_lakehouse/data_profile.ipynb`, an
 
 Notebooks and commands are added here as each phase is finished.
 
-- **Phase 1:** _to be added_
+- **Phase 1:** run these notebooks in `phase1_lakehouse/` in order:
+  1. `bronze_layer.ipynb`: copies the original CSV to Azure and saves it as a Bronze Delta table with audit columns
 - **Phase 2:** _to be added_
 - **Phase 3:** _to be added_
 - **Phase 4:** _to be added_
