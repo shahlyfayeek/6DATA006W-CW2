@@ -1,0 +1,14 @@
+STREAM ANALYTICS QUERY TEST (portal test with 300 sample events, not the live run)
+
+Window end Warehouse  Events: Azure  Events: expected  Average: Azure  Average: expected
+  00:00:10        W1             33                33          0.5033             0.5033
+  00:00:10        W2             35                35          0.5480             0.5480
+  00:00:10        W3             32                32          0.5432             0.5432
+  00:00:20        W1             30                30          0.5034             0.5034
+  00:00:20        W2             36                36          0.5211             0.5211
+  00:00:20        W3             34                34          0.5399             0.5399
+  00:00:30        W1             30                30          0.5796             0.5796
+  00:00:30        W2             35                35          0.6032             0.6032
+  00:00:30        W3             35                35          0.5098             0.5098
+
+RESULT: PASSED, all 9 rows match
