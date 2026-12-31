@@ -33,3 +33,6 @@
 | `2.3-a_low_stock_alerts.png` | First 10 of the 24 low-stock alerts in Application Insights; all 24 are in `2.3_low_stock_alerts.csv` (still from the screen recording) | 2.3 Azure Function | Phase 2 (Azure Function) |
 | `2.2-b_stream_analytics_streaming_unit.png` | Stream Analytics scale page set to 1 streaming unit (taken after the job was stopped) | 2.2 Stream Analytics | Phase 2 (Stream Analytics) |
 | `2.4-a_resources_after_teardown.png` | The resource group after the Event Hubs namespace and Stream Analytics job were deleted: 7 resources left | Phase 2 teardown | Phase 2 (cost control) |
+| `3.1-a_cosmos_bulk_load.png` | Batched upsert of 300 product documents: counts, cost in RU, and the two partition keys compared. This is the second run, so it replaced the same 300 documents | 3.1 Cosmos DB | Phase 3 (Cosmos DB) |
+| `3.1-b_request_units.png` | Request Units for a point read, a single-partition query and a cross-partition query | 3.1 Cosmos DB | Phase 3 (Cosmos DB) |
+| `3.1-c_cosmos_documents.png` | Product documents in the Azure portal, with `/product_id` as the partition key | 3.1 Cosmos DB | Phase 3 (Cosmos DB) |
