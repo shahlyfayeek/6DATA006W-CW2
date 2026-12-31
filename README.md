@@ -1,7 +1,7 @@
 # 6DATA006W Coursework 2: Warehouse IoT data pipeline on Azure
 
 - **Student ID:** 20521398 (last digit 8, Track EVEN)
-- **Video:** _to be added_
+- **Video:** [Phase 2 cloud pipeline (2:30)](https://drive.google.com/file/d/1B27cnJkjqgRRim3wmYiBqTF_fhoWWyVZ/view)
 
 ## Dataset
 
