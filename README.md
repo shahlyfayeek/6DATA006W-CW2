@@ -30,4 +30,4 @@ Add your storage key to `.env`, then run the `phase1_lakehouse/` notebooks in th
 
 For Phase 2, add the Event Hubs settings to `.env` and run `python phase2_streaming/producer.py`. Add `--dry-run` to practise without Azure.
 
-For Phase 3, add the Cosmos DB settings to `.env` and run `phase3_serving/cosmos_db.ipynb`.
+For Phase 3, add the Cosmos DB settings to `.env` and run `phase3_serving/cosmos_db.ipynb`. Then run `phase3_serving/adx_export.ipynb`, upload `adx_records.csv` to a [free Azure Data Explorer cluster](https://aka.ms/kustofree) as the table `warehouse_records`, and run the queries in `phase3_serving/adx_queries/`.

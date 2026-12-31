@@ -1,0 +1,16 @@
+// Task 3.2, query 3: how many records each warehouse has per day.
+// Run this in Azure Data Explorer, in the database "warehouse".
+//
+// event_timestamp is the ORIGINAL Kaggle Timestamp (January 2024), in UTC.
+// It is not the replay time that was used for the live events in Phase 2.
+
+warehouse_records
+// bin(..., 1d) rounds each time down to the start of its day
+| summarize record_count = count() by bin(event_timestamp, 1d), category
+| order by event_timestamp asc, category asc
+// Draw one line per warehouse
+| render timechart with (
+    title = "Records per day by warehouse (original timestamps)",
+    xtitle = "Day (UTC)",
+    ytitle = "Records"
+)

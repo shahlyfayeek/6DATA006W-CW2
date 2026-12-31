@@ -1,0 +1,28 @@
+// Task 3.2, query 2: search the text in summary_context for whole words.
+// Run this in Azure Data Explorer, in the database "warehouse".
+//
+// summary_context is DERIVED text. The Silver notebook built each sentence from the
+// original columns. It is not a customer review or a note written by warehouse staff.
+//
+// Click inside part A or part B, then press Run. The blank lines separate them.
+
+
+// Part A: the 10 lowest-stock records that mention section A07 or A16.
+// has_any finds rows that contain at least one of the words.
+warehouse_records
+| where summary_context has_any ("A07", "A16")
+// Lowest stock first. record_id settles ties, so every run gives the same 10 rows.
+| order by primary_metric asc, record_id asc
+| take 10
+| project record_id, category, product_id, stock_units = primary_metric, summary_context
+
+
+// Part B: how the kind of word changes the result.
+// "has" looks for whole words. "contains" looks for any piece of text.
+warehouse_records
+| summarize
+    all_records = count(),
+    stock_or_delay = countif(summary_context has_any ("stock", "delay")),
+    A07_or_A16 = countif(summary_context has_any ("A07", "A16")),
+    has_dela = countif(summary_context has "dela"),
+    contains_dela = countif(summary_context contains "dela")

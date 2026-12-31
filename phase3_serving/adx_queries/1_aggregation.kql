@@ -1,0 +1,24 @@
+// Task 3.2, query 1: stock and order times for each warehouse.
+// Run this in Azure Data Explorer, in the database "warehouse".
+//
+// Units: primary_metric is stock in units, secondary_metric is order time in seconds.
+
+warehouse_records
+// Keep only rows that have both numbers. All 2,500 rows pass, but this protects the
+// averages if a damaged row is ever loaded.
+| where isnotnull(primary_metric) and isnotnull(secondary_metric)
+// One result row per warehouse:
+// - percentile(..., 95) is the stock level that 95% of the records are at or below
+// - avg(...) is the mean order time
+| summarize
+    record_count = count(),
+    p95_stock = percentile(primary_metric, 95),
+    mean_seconds = avg(secondary_metric)
+    by category
+// Choose the columns to show, and put the unit in each name
+| project
+    warehouse = category,
+    record_count,
+    p95_stock_units = p95_stock,
+    mean_order_time_seconds = round(mean_seconds, 2)
+| order by warehouse asc

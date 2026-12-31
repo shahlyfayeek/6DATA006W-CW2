@@ -1,0 +1,23 @@
+AZURE DATA EXPLORER: results from the free cluster, 31 December 2026
+Copied by hand from screenshots 3.2-a to 3.2-e. Expected answers: 3.2_adx_expected_answers.txt
+
+Records imported: 2,500 (table warehouse_records)
+
+Query 1: stock and order times
+  warehouse  record_count  p95_stock_units  mean_order_time_seconds
+  W1                  813            191.5                   258.42
+  W2                  891            187                     258.5
+  W3                  796            189                     259.62
+  Matches pandas, except the W1 percentile: 191.5 in ADX and 192 in pandas,
+  because the two tools estimate percentiles differently.
+
+Query 2, part A: 10 lowest-stock records that mention section A07 or A16
+  Rows 387, 665, 805, 1118, 1725 (5 units), 1970 (6), 410, 722, 1902 (7), 1805 (8)
+  All 10 match pandas.
+
+Query 2, part B: records that match each search
+  all_records 2,500 | stock_or_delay 2,500 | A07_or_A16 274 | has_dela 0 | contains_dela 2,500
+  All match pandas.
+
+Query 3: records per day by warehouse
+  54 rows (18 days x 3 warehouses), drawn as a time chart.

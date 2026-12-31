@@ -36,3 +36,9 @@
 | `3.1-a_cosmos_bulk_load.png` | Batched upsert of 300 product documents: counts, cost in RU, and the two partition keys compared. This is the second run, so it replaced the same 300 documents | 3.1 Cosmos DB | Phase 3 (Cosmos DB) |
 | `3.1-b_request_units.png` | Request Units for a point read, a single-partition query and a cross-partition query | 3.1 Cosmos DB | Phase 3 (Cosmos DB) |
 | `3.1-c_cosmos_documents.png` | Product documents in the Azure portal, with `/product_id` as the partition key | 3.1 Cosmos DB | Phase 3 (Cosmos DB) |
+| `3.2-a_adx_record_count.png` | 2,500 records imported into the free ADX cluster | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
+| `3.2-b_adx_query1_aggregation.png` | Query 1: record count, 95th percentile of stock and mean order time for each warehouse | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
+| `3.2-c_adx_query2_search.png` | Query 2, part A: the 10 lowest-stock records that mention section A07 or A16 in the derived text | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
+| `3.2-d_adx_query2_word_matching.png` | Query 2, part B: how whole-word and part-word searches change the number of matches | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
+| `3.2-e_adx_query3_time_chart.png` | Query 3: records per day for each warehouse, using the original timestamps | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
+| `3.2-f_adx_query2_error.png` | Error in the first version of query 2, part A: `top` can only sort by one column. Fixed by using `order by` and `take` | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
