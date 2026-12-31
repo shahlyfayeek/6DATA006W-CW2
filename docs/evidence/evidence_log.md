@@ -44,3 +44,5 @@
 | `3.2-f_adx_query2_error.png` | Error in the first version of query 2, part A: `top` can only sort by one column. Fixed by using `order by` and `take` | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
 | `3.3-a_dashboard_all_warehouses.png` | Streamlit dashboard for all warehouses, reading live from Cosmos DB | 3.3 Streamlit | Phase 3 (Streamlit dashboard) |
 | `3.3-b_dashboard_w2_table.png` | Streamlit dashboard filtered to warehouse W2, with the table of the 10 lowest-stock products | 3.3 Streamlit | Phase 3 (Streamlit dashboard) |
+| `4.1-a_automl_settings.png` | AutoML job before submitting: classification, target column, 15-minute limit, 20 trials, time-based validation and test data, and the compute cluster | 4.1 AutoML | Phase 4 (AutoML) |
+| `4.1-b_automl_timeout_error.png` | Error while setting the limits: the iteration timeout cannot be below 15 minutes. Fixed by changing 5 to 15 | 4.1 AutoML | Phase 4 (AutoML) |
