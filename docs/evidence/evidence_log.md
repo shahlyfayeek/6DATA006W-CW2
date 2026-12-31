@@ -42,4 +42,5 @@
 | `3.2-d_adx_query2_word_matching.png` | Query 2, part B: how whole-word and part-word searches change the number of matches | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
 | `3.2-e_adx_query3_time_chart.png` | Query 3: records per day for each warehouse, using the original timestamps | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
 | `3.2-f_adx_query2_error.png` | Error in the first version of query 2, part A: `top` can only sort by one column. Fixed by using `order by` and `take` | 3.2 Azure Data Explorer | Phase 3 (Azure Data Explorer) |
+| `3.3-a_dashboard_all_warehouses.png` | Streamlit dashboard for all warehouses, reading live from Cosmos DB | 3.3 Streamlit | Phase 3 (Streamlit dashboard) |
 | `3.3-b_dashboard_w2_table.png` | Streamlit dashboard filtered to warehouse W2, with the table of the 10 lowest-stock products | 3.3 Streamlit | Phase 3 (Streamlit dashboard) |
