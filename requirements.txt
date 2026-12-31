@@ -8,6 +8,9 @@ python-dotenv==1.2.2
 # Sends events to Azure Event Hubs
 azure-eventhub==5.15.1
 
+# Reads and writes product records in Azure Cosmos DB
+azure-cosmos==4.17.2
+
 # Lets the Azure Function be tested on this computer
 azure-functions==1.26.0
 

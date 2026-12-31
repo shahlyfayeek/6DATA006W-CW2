@@ -29,3 +29,5 @@ cp .env.example .env
 Add your storage key to `.env`, then run the `phase1_lakehouse/` notebooks in this order: `bronze_layer`, `silver_layer`, `gold_layer`, `scd2_product_state`, `rdd_dataframe_comparison`.
 
 For Phase 2, add the Event Hubs settings to `.env` and run `python phase2_streaming/producer.py`. Add `--dry-run` to practise without Azure.
+
+For Phase 3, add the Cosmos DB settings to `.env` and run `phase3_serving/cosmos_db.ipynb`.

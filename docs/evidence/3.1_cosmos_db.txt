@@ -1,0 +1,32 @@
+==========================================================================
+COSMOS DB: product documents loaded in batches
+==========================================================================
+Container              warehouse/products (Serverless)
+Partition key          /product_id
+Source                 latest Silver record per warehouse and product
+Batches sent           100 (one per product)
+Documents upserted     300
+Documents saved        300
+Documents that match   300
+Cost of the load       3,086.0 RU (10.3 RU per document)
+Time                   12.7 seconds
+
+Possible partition keys, using all 2,500 Silver records:
+  Key           Values   Records per value   Largest share   Skew
+  /product_id      100           13 to 36             1.4%   1.44
+  /category          3          796 to 891           35.6%   1.07
+
+RESULT: PASSED
+==========================================================================
+
+==========================================================================
+REQUEST UNITS: middle result of 20 runs for each kind of read
+==========================================================================
+  Kind of read                  RU   Lowest  Highest   Rows   Time (ms)
+  Point read                  1.00     1.00     1.00      1         139
+  Single-partition query      2.87     2.87     2.87      3         140
+  Cross-partition query       6.35     2.92    10.33    140         141
+
+Physical partitions in use: 1
+RU comes from Cosmos DB. Time includes the network between this Mac and Azure.
+==========================================================================
