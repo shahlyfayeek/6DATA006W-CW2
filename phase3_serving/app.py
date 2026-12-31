@@ -113,12 +113,14 @@ def find_lowest_stock(records):
 
 def draw_lowest_stock(lowest):
     """Show the 10 lowest-stock products as bars, with the number of units beside each."""
-    # sort=None keeps the order of the table, with the lowest stock at the top
+    # Give the chart the exact order, lowest stock first. Without this list, the bars kept
+    # their old order when the warehouse filter changed.
+    order = list(lowest["label"])
     base = alt.Chart(lowest).encode(
         x=alt.X(
             "primary_metric:Q", title="Current stock (units)", axis=alt.Axis(tickMinStep=1)
         ),
-        y=alt.Y("label:N", sort=None, title=None, axis=alt.Axis(labelLimit=220)),
+        y=alt.Y("label:N", sort=order, title=None, axis=alt.Axis(labelLimit=220)),
         tooltip=[
             alt.Tooltip("label:N", title="Product"),
             alt.Tooltip("primary_metric:Q", title="Stock (units)"),
