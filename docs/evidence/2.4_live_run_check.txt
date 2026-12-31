@@ -1,0 +1,18 @@
+==================================================================
+PHASE 2 LIVE RUN: SENT FROM MY MAC COMPARED WITH AZURE
+==================================================================
+run             All rows Low stock only
+events_sent         2500            688
+azure_counted       2500            688
+windows               78             24
+windows_matched       78             24
+highest_average   0.7371         0.9139
+above_limit            0             24
+
+Windows that match      102 of 102
+Alerts logged           24 of 24 expected
+RESULT: PASSED
+
+Replayed Kaggle rows with simulated replay times.
+0.75 is a coursework threshold, not a real warehouse policy.
+==================================================================
