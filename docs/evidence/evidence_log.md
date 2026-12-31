@@ -47,3 +47,5 @@
 | `4.1-a_automl_settings.png` | AutoML job before submitting: classification, target column, 15-minute limit, 20 trials, time-based validation and test data, and the compute cluster | 4.1 AutoML | Phase 4 (AutoML) |
 | `4.1-b_automl_timeout_error.png` | Error while setting the limits: the iteration timeout cannot be below 15 minutes. Fixed by changing 5 to 15 | 4.1 AutoML | Phase 4 (AutoML) |
 | `4.1-c_automl_model_list.png` | The best AutoML models in order of ROC-AUC, with the champion VotingEnsemble at the top (0.9999 on validation data) | 4.1 AutoML | Phase 4 (AutoML) |
+| `4.1-d_automl_feature_importance.png` | Top 4 features of the champion model. Stock and demand are far above the rest, which shows the data leakage | 4.1 AutoML | Phase 4 (AutoML) |
+| `4.1-e_automl_confusion_matrix.png` | Champion model on the 375 unseen test rows: 248 and 124 correct, 3 false alarms, 0 missed shortages | 4.1 AutoML | Phase 4 (AutoML) |
