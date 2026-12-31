@@ -1,0 +1,7 @@
+[server]
+# Only this computer can open the dashboard, not others on the same Wi-Fi
+address = "localhost"
+
+[browser]
+# Do not send usage statistics to Streamlit
+gatherUsageStats = false
