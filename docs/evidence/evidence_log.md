@@ -49,3 +49,4 @@
 | `4.1-c_automl_model_list.png` | The best AutoML models in order of ROC-AUC, with the champion VotingEnsemble at the top (0.9999 on validation data) | 4.1 AutoML | Phase 4 (AutoML) |
 | `4.1-d_automl_feature_importance.png` | Top 4 features of the champion model. Stock and demand are far above the rest, which shows the data leakage | 4.1 AutoML | Phase 4 (AutoML) |
 | `4.1-e_automl_confusion_matrix.png` | Champion model on the 375 unseen test rows: 248 and 124 correct, 3 false alarms, 0 missed shortages | 4.1 AutoML | Phase 4 (AutoML) |
+| `4.1-f_automl_roc_curve.png` | ROC curve of the champion model on the 375 unseen test rows (area under the curve 0.9999) | 4.1 AutoML | Phase 4 (AutoML) |
