@@ -1,0 +1,15 @@
+==============================================================================
+AUTOML DATA: original Kaggle rows, split by time
+==============================================================================
+Native rows       2,500 (the brief allows up to 10,000)
+Features          10
+Label             Target (1 means stock is lower than demand)
+
+            rows Target = 0 Target = 1 share of 1   first day    last day
+train       1750       1191        559      31.9%  2024-01-01  2024-01-13
+validation   375        260        115      30.7%  2024-01-13  2024-01-15
+test         375        251        124      33.1%  2024-01-15  2024-01-18
+
+Always guess 0              68.1% correct
+Rule: stock below demand    100.0% correct (data leakage)
+==============================================================================
