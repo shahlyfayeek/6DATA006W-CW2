@@ -1,0 +1,38 @@
+==============================================================================
+AUTOML RESULTS: job warehouse-target-automl, 31 December 2026
+==============================================================================
+Models tried      20
+Training time     about 10 minutes (15:17:23 to 15:27:39 UTC), limit 15 minutes
+Compute           one Standard_D4s_v3 machine, Korea Central
+Main metric       AUC weighted, on the 375 validation rows
+
+Rank  AUC     Model                  Data scaling
+1     0.9999  VotingEnsemble         -
+2     0.9997  LogisticRegression     MaxAbsScaler
+3     0.9995  XGBoostClassifier      StandardScalerWrapper
+4     0.9995  ExtremeRandomTrees     StandardScalerWrapper
+5     0.9991  LightGBM               MaxAbsScaler
+6     0.9990  XGBoostClassifier      StandardScalerWrapper
+7     0.9988  XGBoostClassifier      SparseNormalizer
+8     0.9986  XGBoostClassifier      MaxAbsScaler
+9     0.9984  LightGBM               SparseNormalizer
+10    0.9974  XGBoostClassifier      SparseNormalizer
+11    0.9969  LightGBM               StandardScalerWrapper
+12    0.9969  RandomForest           StandardScalerWrapper
+13    0.9968  LightGBM               MaxAbsScaler
+14    0.9963  ExtremeRandomTrees     MaxAbsScaler
+15    0.9949  XGBoostClassifier      StandardScalerWrapper
+16    0.9916  ExtremeRandomTrees     MaxAbsScaler
+17    0.9821  RandomForest           SparseNormalizer
+18    0.9583  RandomForest           MaxAbsScaler
+19    0.9571  ExtremeRandomTrees     StandardScalerWrapper
+20    0.9435  RandomForest           MaxAbsScaler
+
+CHAMPION: VotingEnsemble, validation scores
+  ROC-AUC (weighted)   0.9999
+  Accuracy             0.9893
+  F1 (weighted)        0.9893
+  F1 (macro)           0.9874
+  Precision (macro)    0.9899
+  Recall (macro)       0.9850
+==============================================================================

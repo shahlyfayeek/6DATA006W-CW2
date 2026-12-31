@@ -46,3 +46,4 @@
 | `3.3-b_dashboard_w2_table.png` | Streamlit dashboard filtered to warehouse W2, with the table of the 10 lowest-stock products | 3.3 Streamlit | Phase 3 (Streamlit dashboard) |
 | `4.1-a_automl_settings.png` | AutoML job before submitting: classification, target column, 15-minute limit, 20 trials, time-based validation and test data, and the compute cluster | 4.1 AutoML | Phase 4 (AutoML) |
 | `4.1-b_automl_timeout_error.png` | Error while setting the limits: the iteration timeout cannot be below 15 minutes. Fixed by changing 5 to 15 | 4.1 AutoML | Phase 4 (AutoML) |
+| `4.1-c_automl_model_list.png` | The best AutoML models in order of ROC-AUC, with the champion VotingEnsemble at the top (0.9999 on validation data) | 4.1 AutoML | Phase 4 (AutoML) |
