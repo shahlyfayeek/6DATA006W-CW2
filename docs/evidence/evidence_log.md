@@ -52,3 +52,5 @@
 | `4.1-f_automl_roc_curve.png` | ROC curve of the champion model on the 375 unseen test rows (area under the curve 0.9999) | 4.1 AutoML | Phase 4 (AutoML) |
 | `4.2-a_model_deployment_settings.png` | Settings for the gpt-4.1-mini model in Microsoft Foundry: pay per use, 30,000 tokens per minute, default safety filter | 4.2 LLM summary | Phase 4 (LLM summarisation) |
 | `4.2-b_llm_summary.png` | AI summary of 10 real W2 records as checked JSON. The first attempt was rejected for writing numbers as words, and the second passed | 4.2 LLM summary | Phase 4 (LLM summarisation) |
+| `4.3-a_content_safety_results.png` | Content Safety scores for 14 test prompts: 8 of 9 harmful blocked, 4 of 5 benign allowed, with both mistakes shown | 4.3 Safety and CI/CD | Phase 4 (Content Safety) |
+| `4.3-b_github_actions_green_run.png` | Green GitHub Actions run: linting, the AI script tests and the other project tests all passed | 4.3 Safety and CI/CD | Phase 4 (CI/CD) |
