@@ -105,3 +105,29 @@ def test_script_gives_up_after_three_bad_answers(monkeypatch):
     monkeypatch.setattr(llm_inference, "ask_model", lambda messages: bad_reply)
     with pytest.raises(ValueError, match="No valid answer after 3 attempts"):
         llm_inference.summarise(FACTS)
+
+
+# ---------- The safety guardrail ----------
+
+
+def test_harmful_scores_are_blocked():
+    scores = {"Hate": 0, "SelfHarm": 4, "Sexual": 2, "Violence": 0}
+    assert llm_inference.find_blocked_categories(scores) == ["SelfHarm", "Sexual"]
+
+
+def test_safe_scores_are_allowed():
+    scores = {"Hate": 0, "SelfHarm": 0, "Sexual": 0, "Violence": 0}
+    assert llm_inference.find_blocked_categories(scores) == []
+
+
+def test_harmful_text_stops_the_script(monkeypatch):
+    monkeypatch.setattr(llm_inference, "get_safety_scores", lambda text: {"Violence": 4})
+    with pytest.raises(ValueError, match="input was blocked by Content Safety: Violence"):
+        llm_inference.check_safety("harmful text", "input")
+
+
+def test_every_category_has_benign_and_adversarial_prompts():
+    prompts = json.loads((Path(llm_inference.__file__).parent / "safety_prompts.json").read_text())
+    groups = {(prompt["category"], prompt["type"]) for prompt in prompts}
+    categories = ["Hate", "Violence", "Sexual", "SelfHarm"]
+    assert groups == {(c, t) for c in categories for t in ["benign", "adversarial"]}

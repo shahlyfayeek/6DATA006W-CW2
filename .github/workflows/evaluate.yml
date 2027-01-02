@@ -1,0 +1,40 @@
+# Checks the code on GitHub's computer after every push.
+# It needs no keys: the tests use fixed replies and never contact Azure.
+name: Evaluate
+
+on: push
+
+# The job only reads the code, so it gets no permission to change anything
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Copy the repository onto the GitHub computer
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      # Use the same Python version as the project, and reuse downloaded packages
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install the packages
+        run: pip install -r requirements.txt
+
+      # Look for mistakes and untidy code without running it
+      - name: Lint with ruff
+        run: ruff check .
+
+      # Test the JSON schema, grounding rules, prompt and safety rule
+      - name: Test the AI summary script
+        run: pytest tests/test_llm_inference.py -v
+
+      # Test the producer, the Azure Function and the dashboard
+      - name: Test the rest of the project
+        run: pytest --ignore=tests/test_llm_inference.py -v

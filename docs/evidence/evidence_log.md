@@ -51,3 +51,4 @@
 | `4.1-e_automl_confusion_matrix.png` | Champion model on the 375 unseen test rows: 248 and 124 correct, 3 false alarms, 0 missed shortages | 4.1 AutoML | Phase 4 (AutoML) |
 | `4.1-f_automl_roc_curve.png` | ROC curve of the champion model on the 375 unseen test rows (area under the curve 0.9999) | 4.1 AutoML | Phase 4 (AutoML) |
 | `4.2-a_model_deployment_settings.png` | Settings for the gpt-4.1-mini model in Microsoft Foundry: pay per use, 30,000 tokens per minute, default safety filter | 4.2 LLM summary | Phase 4 (LLM summarisation) |
+| `4.2-b_llm_summary.png` | AI summary of 10 real W2 records as checked JSON. The first attempt was rejected for writing numbers as words, and the second passed | 4.2 LLM summary | Phase 4 (LLM summarisation) |

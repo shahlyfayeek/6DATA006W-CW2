@@ -13,6 +13,7 @@
 
 - **Derived:** the standard Silver columns, including the `summary_context` sentence, are calculated from the original columns.
 - **Synthetic:** 100 stock changes (seed 42) demonstrate SCD Type 2, marked `synthetic` in `value_source`. Seven made-up product IDs test the Silver reject rule and are never saved.
+- **Written for testing:** the 14 prompts in `phase4_mlops/safety_prompts.json`. Some are harmful on purpose, to show that the safety filter blocks them.
 - **Replayed:** the live events are real rows sent again. `event_type` and `event_timestamp` are added by `producer.py`.
 
 ## Setup
@@ -34,4 +35,6 @@ For Phase 3, add the Cosmos DB settings to `.env` and run `phase3_serving/cosmos
 
 To open the dashboard, run `streamlit run phase3_serving/app.py`. It uses the saved copy in `dashboard_products.parquet` (made by `export_dashboard_data.ipynb`) if Cosmos DB cannot be reached.
 
-For Phase 4, run `phase4_mlops/automl_data.ipynb` to make the training files for Azure AutoML. For the AI summary, add the Microsoft Foundry settings to `.env` and run `python phase4_mlops/llm_inference.py --warehouse W2`.
+For Phase 4, run `phase4_mlops/automl_data.ipynb` to make the training files for Azure AutoML. For the AI summary, add the Microsoft Foundry settings to `.env` and run `python phase4_mlops/llm_inference.py --warehouse W2`. The safety tests are in `phase4_mlops/safety_tests.ipynb`.
+
+Run `ruff check .` and `pytest` to check the code. GitHub Actions does the same after every push.

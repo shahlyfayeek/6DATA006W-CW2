@@ -1,7 +1,8 @@
-"""Task 4.2: ask a small AI model to summarise 10 real warehouse records as JSON.
+"""Tasks 4.2 and 4.3: ask a small AI model to summarise 10 real warehouse records as JSON.
 
 Python works out every number first. The model only turns them into plain words,
 and Python then checks that the answer contains nothing that was made up.
+Azure AI Content Safety checks the text before it goes to the model and after it comes back.
 
 Examples:
     python phase4_mlops/llm_inference.py --warehouse W2
@@ -29,6 +30,10 @@ MAX_ATTEMPTS = 3
 
 # Stock below 25% of capacity is "low", the same limit as the Phase 2 alert
 LOW_STOCK_SHARE = 0.25
+
+# Content Safety scores each category from 0 (safe) to 7 (most harmful).
+# Real warehouse facts score 0, so block any text with a score of 1 or more.
+BLOCK_FROM_SEVERITY = 1
 
 # The only original columns the model may name as evidence
 ALLOWED_FIELDS = [
@@ -175,6 +180,32 @@ def find_problems(answer, summary_context):
     return problems
 
 
+def get_safety_scores(text, scale="EightSeverityLevels"):
+    """Ask Content Safety to score the text for Hate, SelfHarm, Sexual and Violence."""
+    url = os.environ["FOUNDRY_ENDPOINT"].rstrip("/") + "/contentsafety/text:analyze"
+    response = requests.post(
+        url,
+        params={"api-version": "2024-09-01"},
+        headers={"Ocp-Apim-Subscription-Key": os.environ["FOUNDRY_KEY"]},
+        json={"text": text, "outputType": scale},
+        timeout=30,
+    )
+    response.raise_for_status()
+    return {item["category"]: item["severity"] for item in response.json()["categoriesAnalysis"]}
+
+
+def find_blocked_categories(scores):
+    """Return the categories that are too harmful. An empty list means the text is allowed."""
+    return [category for category, score in scores.items() if score >= BLOCK_FROM_SEVERITY]
+
+
+def check_safety(text, name):
+    """Stop the script if the text is harmful. An error here also stops it."""
+    blocked = find_blocked_categories(get_safety_scores(text))
+    if blocked:
+        raise ValueError(f"The {name} was blocked by Content Safety: {', '.join(blocked)}")
+
+
 def ask_model(messages):
     """Send the messages to the model in Microsoft Foundry and return its reply."""
     # The address and key come from the environment, never from this file
@@ -240,7 +271,9 @@ def main():
     try:
         records = load_records(arguments.warehouse, arguments.product)
         summary_context = build_summary_context(records)
+        check_safety(summary_context, "input")
         answer, attempts, tokens = summarise(summary_context)
+        check_safety(json.dumps(answer), "output")
     except (ValueError, requests.RequestException) as error:
         sys.exit(f"Could not make the summary: {error}")
 
@@ -260,6 +293,7 @@ def main():
     print(json.dumps(answer, indent=2))
     print("-" * 78)
     print("Checks passed: JSON shape, known fields, numbers and codes, no quotations")
+    print("Content Safety: input allowed, output allowed")
     print(f"Attempts: {attempts} | Tokens used: {tokens}")
     print("=" * 78)
 
