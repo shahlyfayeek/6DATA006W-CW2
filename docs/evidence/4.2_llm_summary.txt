@@ -1,0 +1,24 @@
+Attempt 1 was rejected: ["Write these numbers in digits: ['Five', 'five']"]
+==============================================================================
+AI SUMMARY: W2, 10 newest records, gpt-4.1-mini
+==============================================================================
+{
+  "key_findings": [
+    "Total stock level is 754 units with an average of 75.4 units per record, ranging from a low of 5 to a high of 191 units.",
+    "Total stock capacity is 2177 units with an average capacity of 217.7 units per record.",
+    "Average temperature across records is 23.0 C, with a range from 18.88 C to 26.81 C.",
+    "5 records have stock levels below 25% of their capacity, and 5 records have stock levels below their demand (Target = 1)."
+  ],
+  "evidence_fields": [
+    "Current_Stock_Level",
+    "Stock_Capacity",
+    "Temperature_C",
+    "Target",
+    "Actual_Demand"
+  ],
+  "recommended_action": "Prioritize replenishment for products with stock below 25% capacity and those below demand to avoid stockouts and meet targets."
+}
+------------------------------------------------------------------------------
+Checks passed: JSON shape, known fields, numbers and codes, no quotations
+Attempts: 2 | Tokens used: 1163
+==============================================================================

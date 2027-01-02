@@ -1,0 +1,51 @@
+{
+  "group": "W2",
+  "model": "gpt-4.1-mini",
+  "record_ids": [
+    "warehouse_iot_dataset.csv-002476",
+    "warehouse_iot_dataset.csv-002479",
+    "warehouse_iot_dataset.csv-002480",
+    "warehouse_iot_dataset.csv-002481",
+    "warehouse_iot_dataset.csv-002485",
+    "warehouse_iot_dataset.csv-002487",
+    "warehouse_iot_dataset.csv-002489",
+    "warehouse_iot_dataset.csv-002492",
+    "warehouse_iot_dataset.csv-002493",
+    "warehouse_iot_dataset.csv-002494"
+  ],
+  "summary_context": [
+    "Records: 10, from 2024-01-18 04:30:00 to 2024-01-18 07:30:00.",
+    "Stock level: total 754 units, average 75.4, lowest 5, highest 191.",
+    "Stock capacity: total 2177 units, average 217.7.",
+    "Temperature: average 23.0 C, lowest 18.88 C, highest 26.81 C.",
+    "Transport delay: average 69.0 seconds, longest 110 seconds.",
+    "Inventory status: 5 records have stock below 25% of capacity, and 5 records have stock below demand (Target = 1).",
+    "Each record:",
+    "- P198 in W2, section A11: stock 135 of capacity 194, demand 113, temperature 18.88 C, transport delay 75 seconds, Target 0.",
+    "- P111 in W2, section A05: stock 38 of capacity 164, demand 10, temperature 20.6 C, transport delay 20 seconds, Target 0.",
+    "- P135 in W2, section A15: stock 61 of capacity 164, demand 100, temperature 21.62 C, transport delay 86 seconds, Target 1.",
+    "- P182 in W2, section A19: stock 191 of capacity 219, demand 10, temperature 25.84 C, transport delay 49 seconds, Target 0.",
+    "- P153 in W2, section A08: stock 57 of capacity 211, demand 119, temperature 23.24 C, transport delay 80 seconds, Target 1.",
+    "- P117 in W2, section A14: stock 6 of capacity 156, demand 23, temperature 25.35 C, transport delay 110 seconds, Target 1.",
+    "- P149 in W2, section A17: stock 62 of capacity 295, demand 42, temperature 26.81 C, transport delay 74 seconds, Target 0.",
+    "- P192 in W2, section A18: stock 28 of capacity 299, demand 90, temperature 24.62 C, transport delay 51 seconds, Target 1.",
+    "- P146 in W2, section A20: stock 5 of capacity 253, demand 118, temperature 22.05 C, transport delay 97 seconds, Target 1.",
+    "- P160 in W2, section A03: stock 171 of capacity 222, demand 22, temperature 20.9 C, transport delay 48 seconds, Target 0."
+  ],
+  "answer": {
+    "key_findings": [
+      "Total stock level is 754 units with an average of 75.4 units per record, ranging from a low of 5 to a high of 191 units.",
+      "Total stock capacity is 2177 units with an average capacity of 217.7 units per record.",
+      "Average temperature across records is 23.0 C, with a range from 18.88 C to 26.81 C.",
+      "5 records have stock levels below 25% of their capacity, and 5 records have stock levels below their demand (Target = 1)."
+    ],
+    "evidence_fields": [
+      "Current_Stock_Level",
+      "Stock_Capacity",
+      "Temperature_C",
+      "Target",
+      "Actual_Demand"
+    ],
+    "recommended_action": "Prioritize replenishment for products with stock below 25% capacity and those below demand to avoid stockouts and meet targets."
+  }
+}

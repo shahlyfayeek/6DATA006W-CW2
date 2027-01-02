@@ -26,6 +26,10 @@ pandas==2.3.3
 ipykernel==7.4.0
 nbconvert==7.18.0
 
+# Calls the AI model and checks the shape of its JSON answer
+requests==2.34.2
+jsonschema==4.26.0
+
 # Testing and code-style checks
 pytest==8.4.2
 ruff==0.17.8

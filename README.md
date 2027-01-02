@@ -33,3 +33,5 @@ For Phase 2, add the Event Hubs settings to `.env` and run `python phase2_stream
 For Phase 3, add the Cosmos DB settings to `.env` and run `phase3_serving/cosmos_db.ipynb`. Then run `phase3_serving/adx_export.ipynb`, upload `adx_records.csv` to a [free Azure Data Explorer cluster](https://aka.ms/kustofree) as the table `warehouse_records`, and run the queries in `phase3_serving/adx_queries/`.
 
 To open the dashboard, run `streamlit run phase3_serving/app.py`. It uses the saved copy in `dashboard_products.parquet` (made by `export_dashboard_data.ipynb`) if Cosmos DB cannot be reached.
+
+For Phase 4, run `phase4_mlops/automl_data.ipynb` to make the training files for Azure AutoML. For the AI summary, add the Microsoft Foundry settings to `.env` and run `python phase4_mlops/llm_inference.py --warehouse W2`.
