@@ -35,7 +35,7 @@
   "answer": {
     "key_findings": [
       "Total stock level is 754 units with an average of 75.4 units per record, ranging from 5 to 191 units.",
-      "Total stock capacity is 2177 units with an average capacity of 217.7 units per record.",
+      "Stock capacity totals 2177 units with an average capacity of 217.7 units per record.",
       "5 records have stock levels below 25% of their capacity, indicating potential understocking issues.",
       "5 records have stock levels below actual demand, all with Target = 1, suggesting unmet demand for these products."
     ],
@@ -45,6 +45,6 @@
       "Actual_Demand",
       "Target"
     ],
-    "recommended_action": "Prioritize replenishment for products with stock below 25% capacity and those with stock below demand to avoid stockouts and meet customer demand."
+    "recommended_action": "Prioritize replenishment for products with stock below 25% capacity and those with stock below demand to avoid stockouts and meet customer needs."
   }
 }
